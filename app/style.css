@@ -1,0 +1,215 @@
+/* Nusantara Stats — original design: deep teal on warm paper white,
+   amber accents, system fonts only, no network requests. */
+
+:root {
+  --ink: #17324a;
+  --muted: #5d7186;
+  --teal: #0e7c7b;
+  --teal-dark: #0a5e5d;
+  --amber: #d98e1f;
+  --paper: #faf7f1;
+  --card: #ffffff;
+  --line: #dbe4ec;
+  --soft: #eef3f6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+
+a { color: var(--teal); }
+a:hover { color: var(--teal-dark); }
+
+/* Header */
+.site-header {
+  background: var(--ink);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  min-height: 56px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.brand {
+  color: #fff;
+  font-weight: 800;
+  font-size: 19px;
+  text-decoration: none;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+.brand-mark { color: var(--amber); }
+.site-nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.site-nav a {
+  color: #c8d6e2;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 15px;
+}
+.site-nav a:hover { color: #fff; background: rgba(255, 255, 255, 0.12); }
+.site-nav a.active { color: #fff; background: var(--teal); }
+
+/* Hero */
+.hero { padding: 36px 0 8px; }
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--teal);
+  margin: 0 0 8px;
+}
+h1 { font-size: 40px; line-height: 1.1; margin: 0 0 12px; letter-spacing: -0.5px; }
+.lede { font-size: 18px; color: var(--muted); max-width: 720px; margin: 0 0 18px; }
+.hero-links { display: flex; gap: 12px; flex-wrap: wrap; margin: 0 0 8px; }
+.btn {
+  display: inline-block;
+  background: var(--teal);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: 8px;
+}
+.btn:hover { background: var(--teal-dark); color: #fff; }
+.btn.ghost { background: transparent; color: var(--teal); box-shadow: inset 0 0 0 2px var(--teal); }
+.btn.ghost:hover { background: var(--soft); }
+
+/* Indicator tiles */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+.tiles.small { grid-template-columns: repeat(3, 1fr); }
+.tile {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  text-decoration: none;
+  color: inherit;
+}
+a.tile:hover { border-color: var(--teal); }
+.tile-label { display: block; font-size: 13px; color: var(--muted); font-weight: 600; }
+.tile-value { display: block; font-size: 26px; font-weight: 800; letter-spacing: -0.5px; margin: 2px 0; }
+.tile-detail { display: block; font-size: 13px; color: var(--muted); }
+
+/* Cards */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin: 0 0 20px;
+}
+.card h2 { font-size: 21px; margin: 0 0 12px; }
+.card p { margin: 0 0 12px; }
+.card p:last-child { margin-bottom: 0; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.two-col .card { margin-bottom: 20px; }
+.big-stat { font-size: 46px; font-weight: 800; color: var(--teal); margin: 0 0 6px; }
+.big-stat span { font-size: 26px; }
+.chart-wrap { width: 100%; }
+.chart-wrap canvas { width: 100%; display: block; }
+.chart-caption { color: var(--muted); font-size: 14px; }
+.note { font-size: 13px; color: var(--muted); }
+
+/* Page heads */
+.page-head { padding: 28px 0 4px; }
+.page-head h1 { margin-bottom: 8px; }
+
+/* Controls */
+.controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.controls label { font-weight: 700; }
+.controls select, .controls input[type="search"] {
+  font: inherit;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+}
+.controls input[type="search"] { min-width: 220px; }
+.control-hint { color: var(--muted); font-size: 14px; }
+.toggle {
+  font: inherit;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+.toggle:hover { border-color: var(--teal); }
+.toggle.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+
+/* Tables */
+.table-scroll { overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.data-table th, .data-table td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--line); }
+.data-table th { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.data-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.data-table.sortable th[data-sort] { cursor: pointer; user-select: none; }
+.data-table.sortable th[data-sort]:hover { color: var(--teal); }
+.data-table tbody tr[data-name] { cursor: pointer; }
+.data-table tbody tr[data-name]:hover { background: var(--soft); }
+
+.detail {
+  margin-top: 16px;
+  background: var(--soft);
+  border-left: 4px solid var(--amber);
+  border-radius: 0 8px 8px 0;
+  padding: 14px 16px;
+}
+.detail h3 { margin: 0 0 6px; font-size: 18px; }
+.detail p { margin: 0 0 8px; }
+.detail p:last-child { margin-bottom: 0; }
+
+/* Lists */
+.source-list { margin: 0; padding-left: 20px; }
+.source-list li { margin-bottom: 8px; }
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+  padding: 22px 0 32px;
+  margin-top: 12px;
+}
+.site-footer p { margin: 0 0 6px; }
+
+/* Phone layout */
+@media (max-width: 720px) {
+  h1 { font-size: 30px; }
+  .lede { font-size: 16px; }
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+  .tiles.small { grid-template-columns: repeat(2, 1fr); }
+  .two-col { grid-template-columns: 1fr; }
+  .header-inner { gap: 8px; }
+  .site-nav a { padding: 6px 8px; font-size: 14px; }
+  .card { padding: 16px; }
+  .tile-value { font-size: 21px; }
+  .big-stat { font-size: 38px; }
+}
